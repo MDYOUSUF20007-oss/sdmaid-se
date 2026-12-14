@@ -18,6 +18,44 @@
 2. Click the latest **Build APK** workflow run.
 3. Scroll down to **Artifacts** and download `sdmaid-se-foss-debug-apk`.
 
+## Install via ADB (Windows)
+
+Make sure **USB Debugging** is enabled on your Android device and [Android Platform Tools (`adb`)](https://developer.android.com/tools/releases/platform-tools) is installed and available in your `PATH`.
+
+### PowerShell
+
+```powershell
+# 1. Verify your device is connected and authorized
+adb devices
+
+# 2. Install a downloaded APK (after extracting sdmaid-se-foss-debug-apk.zip)
+adb install -r "path\to\app-foss-debug.apk"
+
+# --- OR build from source and install directly ---
+.\gradlew.bat :app:assembleFossDebug
+adb install -r ".\app\build\outputs\apk\foss\debug\app-foss-debug.apk"
+
+# (Optional) Launch the app
+adb shell monkey -p eu.darken.sdmse -c android.intent.category.LAUNCHER 1
+```
+
+### CMD (Command Prompt)
+
+```cmd
+:: 1. Verify your device is connected and authorized
+adb devices
+
+:: 2. Install a downloaded APK (after extracting sdmaid-se-foss-debug-apk.zip)
+adb install -r "path\to\app-foss-debug.apk"
+
+:: --- OR build from source and install directly ---
+gradlew.bat :app:assembleFossDebug
+adb install -r "app\build\outputs\apk\foss\debug\app-foss-debug.apk"
+
+:: (Optional) Launch the app
+adb shell monkey -p eu.darken.sdmse -c android.intent.category.LAUNCHER 1
+```
+
 [SD Maid SE](https://github.com/d4rken-org/sdmaid-se) (AKA SD Maid 2) is a file management tool for Android that
 specialises in maintenance. Its core purpose is freeing up space and removing unwanted data.
 
