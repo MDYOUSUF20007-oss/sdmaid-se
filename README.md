@@ -1,18 +1,22 @@
 <img src="https://github.com/d4rken-org/sdmaid-se/raw/main/.assets/banner.png" width="400" alt="Banner">
 
-# SD Maid 2/SE
+# SD Maid 2/SE (Fluent Glass Edition)
 
-[![GitHub release (latest SemVer including pre-releases)](https://img.shields.io/github/v/release/d4rken-org/sdmaid-se?include_prereleases)](https://github.com/d4rken-org/sdmaid-se/releases/latest)
-[![RB Status](https://shields.rbtlog.dev/simple/eu.darken.sdmse)](https://shields.rbtlog.dev/eu.darken.sdmse)
-[![Code tests & eval](https://img.shields.io/github/actions/workflow/status/d4rken-org/sdmaid-se/code-checks.yml?logo=githubactions&label=Code%20tests
-)](https://github.com/d4rken-org/sdmaid-se/actions)
-[![Crowdin](https://badges.crowdin.net/sdmaid-se/localized.svg)](https://crowdin.com/project/sdmaid-se)
+[![Build APK](https://github.com/MDYOUSUF20007-oss/sdmaid-se/actions/workflows/build-apk.yml/badge.svg)](https://github.com/MDYOUSUF20007-oss/sdmaid-se/actions/workflows/build-apk.yml)
+[![Code tests & eval](https://github.com/MDYOUSUF20007-oss/sdmaid-se/actions/workflows/code-checks.yml/badge.svg)](https://github.com/MDYOUSUF20007-oss/sdmaid-se/actions/workflows/code-checks.yml)
 
-[![Github Downloads](https://img.shields.io/github/downloads/d4rken-org/sdmaid-se/total.svg?label=GitHub%20Downloads&logo=github)](https://github.com/d4rken-org/sdmaid-se#download)
-[![Google Play Downloads](https://img.shields.io/endpoint?color=green&logo=google-play&logoColor=green&url=https%3A%2F%2Fplay.cuzi.workers.dev%2Fplay%3Fi%3Deu.darken.sdmse%26l%3DGoogle%2520Play%26m%3D%24totalinstalls)](https://github.com/d4rken-org/sdmaid-se#download)
-[![Discord](https://img.shields.io/badge/Discord-SDMaid-5865F2?logo=discord&logoColor=white)](https://discord.gg/8Fjy6PTfXu)
+> _**Fork of [d4rken-org/sdmaid-se](https://github.com/d4rken-org/sdmaid-se) featuring a Fluent Glass UI overhaul, glassmorphic navigation & cards, and enhanced theming.**_
 
-> _**SD Maid 2/SE is actively being worked on and not feature complete. Feature requests are welcome!**_
+## What's New in This Fork
+
+* **Fluent Glass UI & Theming:** Translucent glassmorphic surfaces (`FluentGlassColors`, `GlassModifiers`), floating glass navigation bar, glass tool cards, permission cards, storage breakdown bar, and confirmation sheets.
+* **Automated APK Builds:** Every push to `main` (or manual trigger) builds a downloadable `Foss Debug` APK in [GitHub Actions](https://github.com/MDYOUSUF20007-oss/sdmaid-se/actions/workflows/build-apk.yml).
+
+## Download APK
+
+1. Open the **[Actions](https://github.com/MDYOUSUF20007-oss/sdmaid-se/actions/workflows/build-apk.yml)** tab on this repository.
+2. Click the latest **Build APK** workflow run.
+3. Scroll down to **Artifacts** and download `sdmaid-se-foss-debug-apk`.
 
 [SD Maid SE](https://github.com/d4rken-org/sdmaid-se) (AKA SD Maid 2) is a file management tool for Android that
 specialises in maintenance. Its core purpose is freeing up space and removing unwanted data.
