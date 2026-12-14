@@ -59,6 +59,7 @@ import eu.darken.sdmse.common.compose.tour.guidedTourTarget
 import eu.darken.sdmse.common.error.ErrorEventHandler
 import eu.darken.sdmse.common.navigation.NavigationEventHandler
 import eu.darken.sdmse.common.navigation.routes.UpgradeRoute
+import eu.darken.sdmse.common.theming.FluentGlassCanvas
 import eu.darken.sdmse.main.core.SDMTool
 import eu.darken.sdmse.main.ui.dashboard.bottom.BottomBar
 import eu.darken.sdmse.main.ui.dashboard.cards.DashboardItem
@@ -439,8 +440,10 @@ internal fun DashboardScreen(
         }
     }
 
-    Scaffold(
-        modifier = Modifier.onFocusEvent { screenHasFocus = it.hasFocus },
+    FluentGlassCanvas {
+        Scaffold(
+            modifier = Modifier.onFocusEvent { screenHasFocus = it.hasFocus },
+            containerColor = androidx.compose.ui.graphics.Color.Transparent,
         bottomBar = {
             BottomBar(
                 // Focus group so the grid's UP wrap can target "the dock" as a whole: the
@@ -623,6 +626,7 @@ internal fun DashboardScreen(
                 }
             }
         }
+    }
     }
 }
 

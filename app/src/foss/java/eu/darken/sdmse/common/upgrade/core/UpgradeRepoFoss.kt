@@ -47,7 +47,7 @@ class UpgradeRepoFoss @Inject constructor(
             fossCache.upgrade.flow
                 .map { data ->
                     if (data == null) {
-                        Info()
+                        Info(isPro = true)
                     } else {
                         Info(
                             isPro = true,
@@ -124,7 +124,7 @@ class UpgradeRepoFoss @Inject constructor(
     }
 
     data class Info(
-        override val isPro: Boolean = false,
+        override val isPro: Boolean = true,
         override val upgradedAt: Instant? = null,
         val fossUpgradeType: FossUpgrade.Type? = null,
         override val error: Throwable? = null,

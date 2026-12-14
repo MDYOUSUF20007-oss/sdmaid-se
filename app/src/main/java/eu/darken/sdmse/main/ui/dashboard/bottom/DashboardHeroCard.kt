@@ -52,6 +52,9 @@ import eu.darken.sdmse.common.compose.SdmInfoChip
 import eu.darken.sdmse.common.compose.icons.icon
 import eu.darken.sdmse.common.compose.preview.Preview2
 import eu.darken.sdmse.common.compose.preview.PreviewWrapper
+import eu.darken.sdmse.common.theming.FluentGlassTheme
+import eu.darken.sdmse.common.theming.GlassLayer
+import eu.darken.sdmse.common.theming.fluentGlass
 import eu.darken.sdmse.main.core.SDMTool
 import eu.darken.sdmse.main.ui.dashboard.HeroSummary
 import eu.darken.sdmse.main.ui.dashboard.cards.toolNameRes
@@ -86,22 +89,29 @@ internal fun DashboardHeroCard(
     // neutral when the cleanup ran but came up empty (nothing was lost, nothing was gained) — and
     // neutral too when everything is locked, where the main action deletes nothing and the
     // destructive red would be a lie.
+    val palette = FluentGlassTheme.colors
     val (containerColor, contentColor) = when (summary.mode) {
         HeroSummary.Mode.FREEABLE ->
-            MaterialTheme.colorScheme.error to MaterialTheme.colorScheme.onError
+            palette.accentCrimson.copy(alpha = if (palette.isDark) 0.24f else 0.88f) to
+                if (palette.isDark) palette.primaryText else androidx.compose.ui.graphics.Color.White
 
         HeroSummary.Mode.FREED ->
-            MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer
+            palette.accentEmerald.copy(alpha = if (palette.isDark) 0.24f else 0.88f) to
+                if (palette.isDark) palette.primaryText else androidx.compose.ui.graphics.Color.White
 
         HeroSummary.Mode.NOTHING_FREED, HeroSummary.Mode.LOCKED_ONLY ->
-            MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
+            palette.layer2Fill to palette.primaryText
     }
     Surface(
-        modifier = modifier,
-        color = containerColor,
+        modifier = modifier.fluentGlass(
+            shape = DashboardHeroCardShape,
+            layer = GlassLayer.LAYER_2_ELEVATED,
+            containerColor = containerColor,
+        ),
+        color = androidx.compose.ui.graphics.Color.Transparent,
         contentColor = contentColor,
         shape = DashboardHeroCardShape,
-        shadowElevation = 8.dp,
+        shadowElevation = 0.dp,
     ) {
         // Body then footer, each at its natural height — the card is whatever they add up to. No
         // minimum: the body always carries a headline, a caption and a hint, so there is no state

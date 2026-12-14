@@ -8,12 +8,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
-import eu.darken.sdmse.common.compose.FocusHighlightOverlay
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import eu.darken.sdmse.common.compose.FocusHighlightOverlay
 
 @Composable
 fun SdmSeTheme(state: ThemeState = ThemeState(), content: @Composable () -> Unit) {
@@ -48,10 +49,22 @@ fun SdmSeTheme(state: ThemeState = ThemeState(), content: @Composable () -> Unit
         }
     }
 
-    MaterialTheme(colorScheme = colors, typography = SdmSeTypography) {
-        // Theme-level so every screen (activities, fragment ComposeViews, dialogs) gets the
-        // D-pad/keyboard focus ring without per-screen wiring. An Indication override wouldn't
-        // work here: M3 components pass ripple() explicitly and ignore LocalIndication.
-        FocusHighlightOverlay(content = content)
+    val glassPalette = remember(darkTheme, state.color) {
+        if (darkTheme) {
+            FluentGlassTokens.dark(oled = state.color == ThemeColor.AMOLED)
+        } else {
+            FluentGlassTokens.light()
+        }
+    }
+
+    CompositionLocalProvider(
+        LocalFluentGlassPalette provides glassPalette,
+    ) {
+        MaterialTheme(colorScheme = colors, typography = SdmSeTypography) {
+            // Theme-level so every screen (activities, fragment ComposeViews, dialogs) gets the
+            // D-pad/keyboard focus ring without per-screen wiring. An Indication override wouldn't
+            // work here: M3 components pass ripple() explicitly and ignore LocalIndication.
+            FocusHighlightOverlay(content = content)
+        }
     }
 }

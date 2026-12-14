@@ -1,11 +1,14 @@
 package eu.darken.sdmse.main.ui.dashboard.cards
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.twotone.MenuBook
 import androidx.compose.material.icons.twotone.Cancel
@@ -19,8 +22,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import eu.darken.sdmse.common.theming.FluentGlassTheme
 import eu.darken.sdmse.common.R as CommonR
 import eu.darken.sdmse.common.compose.asComposable
 import eu.darken.sdmse.common.compose.icons.FolderSearch
@@ -73,16 +78,27 @@ internal fun ToolDashboardCard(
         modifier = modifier,
         onClick = item.onViewTool.takeIf { clickable },
     ) {
+        val palette = FluentGlassTheme.colors
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                imageVector = item.toolType.icon,
-                contentDescription = null,
-                modifier = Modifier.size(20.dp),
-            )
-            Spacer(modifier = Modifier.width(8.dp))
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(palette.accentCobalt.copy(alpha = 0.16f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = item.toolType.icon,
+                    contentDescription = null,
+                    tint = palette.accentIceBlue,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            Spacer(modifier = Modifier.width(10.dp))
             Text(
                 text = toolName,
                 style = MaterialTheme.typography.titleMedium,
+                color = palette.primaryText,
                 modifier = Modifier.weight(1f),
             )
             if (item.isInitializing) {

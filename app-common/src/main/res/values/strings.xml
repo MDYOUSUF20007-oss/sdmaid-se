@@ -226,6 +226,7 @@
     <string name="appcontrol_systemsettings_open_title">Show settings</string>
     <string name="ui_theme_color_sunset_label">Sunset</string>
     <string name="ui_theme_color_amoled_label">AMOLED</string>
+    <string name="ui_theme_color_fluent_glass_label">Fluent Glass</string>
 
     <!-- Shown when a feature can only run with privileged access that turned out to be unavailable. -->
     <string name="access_blocked_root_unavailable">This feature needs root access, but SD Maid couldn\'t get it on this device.</string>

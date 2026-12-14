@@ -1,5 +1,6 @@
 package eu.darken.sdmse.corpsefinder.ui.list
 
+import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -7,9 +8,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.twotone.HelpOutline
 import androidx.compose.material.icons.twotone.Info
+import eu.darken.sdmse.common.compose.glass.GlassConfirmationSheet
 import eu.darken.sdmse.common.compose.layout.SdmScaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -87,9 +90,17 @@ fun CorpseFinderListScreenHost(
     )
 
     confirmDeletion?.let { pending ->
+        val selectedRows = vm.state.value.rows?.filter { it.identifier in pending.ids }.orEmpty()
+        val totalSize = selectedRows.sumOf { it.corpse.size }
+        val totalSizeText = Formatter.formatShortFileSize(context, totalSize)
+        val itemCountText = pluralStringResource(
+            CommonR.plurals.result_x_items,
+            pending.ids.size,
+            pending.ids.size,
+        )
         val singleId = pending.ids.singleOrNull()
         val message = if (singleId != null) {
-            val row = vm.state.value.rows?.firstOrNull { it.identifier == singleId }
+            val row = selectedRows.firstOrNull()
             val name = row?.corpse?.lookup?.userReadableName?.get(context) ?: singleId.toString()
             stringResource(CommonR.string.general_delete_confirmation_message_x, name)
         } else {
@@ -100,32 +111,29 @@ fun CorpseFinderListScreenHost(
             )
         }
 
-        SdmConfirmDialog(
+        GlassConfirmationSheet(
             title = stringResource(CommonR.string.general_delete_confirmation_title),
             message = message,
-            onDismissRequest = { confirmDeletion = null },
-            positive = SdmDialogAction(
-                label = stringResource(CommonR.string.general_delete_action),
-                onClick = {
-                    val ids = pending.ids
-                    confirmDeletion = null
-                    vm.onDeleteConfirmed(ids)
-                },
-            ),
-            negative = SdmDialogAction(
-                label = stringResource(CommonR.string.general_cancel_action),
-                onClick = { confirmDeletion = null },
-            ),
-            // "Show details" only makes sense for a single corpse — onShowDetailsFromDialog opens
-            // just the first id, so showing it for multi-select would silently drop the rest.
-            neutral = if (pending.ids.size == 1) SdmDialogAction(
-                label = stringResource(CommonR.string.general_show_details_action),
-                onClick = {
+            confirmLabel = stringResource(CommonR.string.general_delete_action),
+            cancelLabel = stringResource(CommonR.string.general_cancel_action),
+            itemCountText = itemCountText,
+            totalSizeText = totalSizeText,
+            onConfirm = {
+                val ids = pending.ids
+                confirmDeletion = null
+                vm.onDeleteConfirmed(ids)
+            },
+            onDismiss = { confirmDeletion = null },
+            neutralLabel = if (pending.ids.size == 1) stringResource(CommonR.string.general_show_details_action) else null,
+            onNeutral = if (pending.ids.size == 1) {
+                {
                     val ids = pending.ids
                     confirmDeletion = null
                     vm.onShowDetailsFromDialog(ids)
-                },
-            ) else null,
+                }
+            } else {
+                null
+            },
         )
     }
 }
@@ -174,12 +182,15 @@ internal fun CorpseFinderListScreen(
         }
     }
 
+    val gridState = rememberLazyGridState()
+
     SdmScaffold(
         topBar = {
             if (!selection.isActive) {
                 SdmTopAppBar(
                     title = stringResource(CommonR.string.corpsefinder_tool_name),
                     subtitle = subtitle,
+                    isScrolled = gridState.canScrollBackward,
                     onNavigateUp = onNavigateUp,
                     actions = {
                         SdmTooltipIconButton(
@@ -241,6 +252,7 @@ internal fun CorpseFinderListScreen(
                         val context = LocalContext.current
                         val selectionActive = selection.isActive
                         LazyVerticalGrid(
+                            state = gridState,
                             columns = GridCells.Fixed(
                                 context.getSpanCount(widthDp = SdmListDefaults.ToolGridMinWidth.value.toInt()),
                             ),

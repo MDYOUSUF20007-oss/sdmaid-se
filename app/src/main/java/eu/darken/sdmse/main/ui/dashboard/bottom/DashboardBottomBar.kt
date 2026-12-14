@@ -83,6 +83,9 @@ import eu.darken.sdmse.common.compose.layout.SdmTooltipIconButton
 import eu.darken.sdmse.common.compose.preview.Preview2
 import eu.darken.sdmse.common.compose.preview.PreviewWrapper
 import eu.darken.sdmse.common.easterEggProgressMsg
+import eu.darken.sdmse.common.theming.FluentGlassTheme
+import eu.darken.sdmse.common.theming.GlassLayer
+import eu.darken.sdmse.common.theming.fluentGlass
 import eu.darken.sdmse.common.ui.R as UiR
 import eu.darken.sdmse.main.ui.dashboard.BottomBarState
 import eu.darken.sdmse.main.ui.dashboard.HeroSummary
@@ -242,17 +245,23 @@ internal fun BottomBar(
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .then(a11yGate),
     ) {
+        val palette = FluentGlassTheme.colors
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.BottomCenter)
                 .offset(y = barOffsetY)
                 .height(DASHBOARD_BAR_HEIGHT + navBottom)
-                .then(barFocus),
-            color = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
+                .then(barFocus)
+                .fluentGlass(
+                    shape = barShape,
+                    layer = GlassLayer.LAYER_2_ELEVATED,
+                    containerColor = palette.layer2Fill,
+                ),
+            color = androidx.compose.ui.graphics.Color.Transparent,
+            contentColor = palette.primaryText,
             shape = barShape,
-            shadowElevation = 8.dp,
+            shadowElevation = 0.dp,
         ) {
             BarContent(
                 state = state,

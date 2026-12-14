@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -17,6 +18,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import eu.darken.sdmse.common.compose.preview.Preview2
 import eu.darken.sdmse.common.compose.preview.PreviewWrapper
+import eu.darken.sdmse.common.theming.FluentGlassTheme
+import eu.darken.sdmse.common.theming.GlassLayer
+import eu.darken.sdmse.common.theming.fluentGlass
 
 @Composable
 internal fun DashboardCard(
@@ -25,12 +29,23 @@ internal fun DashboardCard(
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val palette = FluentGlassTheme.colors
+    val isDefaultSurface = containerColor == MaterialTheme.colorScheme.surfaceContainerLow
+    val glassFill = if (isDefaultSurface) null else containerColor.copy(alpha = if (palette.isDark) 0.28f else 0.72f)
+    val resolvedContentColor = if (isDefaultSurface) palette.primaryText else contentColorFor(containerColor)
+
+    val cardShape = RoundedCornerShape(20.dp)
     val cardModifier = modifier
         .fillMaxWidth()
-        .padding(horizontal = 8.dp, vertical = 8.dp)
+        .padding(horizontal = 8.dp, vertical = 6.dp)
+        .fluentGlass(
+            shape = cardShape,
+            layer = GlassLayer.LAYER_1_CARD,
+            containerColor = glassFill,
+        )
     val colors = CardDefaults.cardColors(
-        containerColor = containerColor,
-        contentColor = contentColorFor(containerColor),
+        containerColor = Color.Transparent,
+        contentColor = resolvedContentColor,
     )
     val cardContent: @Composable ColumnScope.() -> Unit = {
         Column(
@@ -47,12 +62,14 @@ internal fun DashboardCard(
         Card(
             onClick = onClick,
             modifier = cardModifier,
+            shape = cardShape,
             colors = colors,
             content = cardContent,
         )
     } else {
         Card(
             modifier = cardModifier,
+            shape = cardShape,
             colors = colors,
             content = cardContent,
         )

@@ -31,6 +31,7 @@ import eu.darken.sdmse.common.compose.SelectableListRowIconBox
 import eu.darken.sdmse.common.compose.icons.icon
 import eu.darken.sdmse.common.compose.preview.Preview2
 import eu.darken.sdmse.common.compose.preview.PreviewWrapper
+import eu.darken.sdmse.common.theming.FluentTypography
 import eu.darken.sdmse.corpsefinder.R as CorpseR
 import eu.darken.sdmse.corpsefinder.core.Corpse
 import eu.darken.sdmse.corpsefinder.core.RiskLevel
@@ -101,11 +102,11 @@ fun CorpseRow(
             if (secondary.isNotEmpty()) {
                 Text(
                     text = secondary,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = FluentTypography.monoPath,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     softWrap = false,
-                    overflow = TextOverflow.StartEllipsis,
+                    overflow = TextOverflow.MiddleEllipsis,
                 )
             }
             Row(

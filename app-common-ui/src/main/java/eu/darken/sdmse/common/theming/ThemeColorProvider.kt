@@ -8,11 +8,13 @@ object ThemeColorProvider {
         ThemeColor.GREEN -> SdmSeColorsGreen.lightScheme(style)
         ThemeColor.SUNSET -> SdmSeColorsSunset.lightScheme(style)
         ThemeColor.AMOLED -> SdmSeColorsAmoled.lightScheme(style)
+        ThemeColor.FLUENT_GLASS -> SdmSeColorsFluentGlass.lightScheme(style)
     }
 
     fun getDarkColorScheme(color: ThemeColor, style: ThemeStyle): ColorScheme = when (color) {
         ThemeColor.GREEN -> SdmSeColorsGreen.darkScheme(style)
         ThemeColor.SUNSET -> SdmSeColorsSunset.darkScheme(style)
         ThemeColor.AMOLED -> SdmSeColorsAmoled.darkScheme(style)
+        ThemeColor.FLUENT_GLASS -> SdmSeColorsFluentGlass.darkScheme(style)
     }
 }

@@ -32,6 +32,7 @@ import eu.darken.sdmse.common.compose.focus.LocalDpadFocusMemory
 import eu.darken.sdmse.common.compose.focus.rememberDpadFocusMemory
 import eu.darken.sdmse.common.compose.preview.Preview2
 import eu.darken.sdmse.common.compose.preview.PreviewWrapper
+import eu.darken.sdmse.common.theming.FluentGlassCanvas
 
 /**
  * Drop-in [Scaffold] replacement that makes screens D-pad-navigable.
@@ -87,40 +88,41 @@ fun SdmScaffold(
     // row regains focus when returning from a pushed sub-screen (see DpadFocusMemory).
     val focusMemory = rememberDpadFocusMemory()
 
-    Scaffold(
-        modifier = modifier,
-        topBar = {
+    FluentGlassCanvas(modifier = modifier) {
+        Scaffold(
+            topBar = {
+                Box(
+                    Modifier.bridgeIntoContent(contentFocus, listOf(FocusDirection.Down)),
+                ) { topBar() }
+            },
+            bottomBar = {
+                Box(
+                    Modifier.bridgeIntoContent(contentFocus, listOf(FocusDirection.Up)),
+                ) { bottomBar() }
+            },
+            snackbarHost = {
+                Box(
+                    Modifier.bridgeIntoContent(contentFocus, listOf(FocusDirection.Up)),
+                ) { snackbarHost() }
+            },
+            floatingActionButton = {
+                Box(
+                    Modifier.bridgeIntoContent(contentFocus, listOf(FocusDirection.Up, FocusDirection.Left)),
+                ) { floatingActionButton() }
+            },
+            containerColor = Color.Transparent,
+            contentColor = contentColor,
+            contentWindowInsets = contentWindowInsets,
+        ) { paddingValues ->
             Box(
-                Modifier.bridgeIntoContent(contentFocus, listOf(FocusDirection.Down)),
-            ) { topBar() }
-        },
-        bottomBar = {
-            Box(
-                Modifier.bridgeIntoContent(contentFocus, listOf(FocusDirection.Up)),
-            ) { bottomBar() }
-        },
-        snackbarHost = {
-            Box(
-                Modifier.bridgeIntoContent(contentFocus, listOf(FocusDirection.Up)),
-            ) { snackbarHost() }
-        },
-        floatingActionButton = {
-            Box(
-                Modifier.bridgeIntoContent(contentFocus, listOf(FocusDirection.Up, FocusDirection.Left)),
-            ) { floatingActionButton() }
-        },
-        containerColor = containerColor,
-        contentColor = contentColor,
-        contentWindowInsets = contentWindowInsets,
-    ) { paddingValues ->
-        Box(
-            Modifier
-                .focusRequester(contentFocus)
-                .focusRestorer()
-                .focusGroup(),
-        ) {
-            CompositionLocalProvider(LocalDpadFocusMemory provides focusMemory) {
-                content(paddingValues)
+                Modifier
+                    .focusRequester(contentFocus)
+                    .focusRestorer()
+                    .focusGroup(),
+            ) {
+                CompositionLocalProvider(LocalDpadFocusMemory provides focusMemory) {
+                    content(paddingValues)
+                }
             }
         }
     }
