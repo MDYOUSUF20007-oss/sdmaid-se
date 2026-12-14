@@ -26,6 +26,7 @@ jobs:
           path: '**/*.xml'
           reporter: java-junit
           fail-on-error: false
+          fail-on-empty: false
           list-suites: 'failed'
           list-tests: 'failed'
           max-annotations: 10
@@ -39,6 +40,7 @@ jobs:
           path: '**/*.xml'
           reporter: java-junit
           fail-on-error: false
+          fail-on-empty: false
           list-suites: 'failed'
           list-tests: 'failed'
           max-annotations: 10
@@ -52,6 +54,7 @@ jobs:
           path: '**/*.xml'
           reporter: java-junit
           fail-on-error: false
+          fail-on-empty: false
           list-suites: 'failed'
           list-tests: 'failed'
           max-annotations: 10
@@ -65,6 +68,7 @@ jobs:
           path: '**/*.xml'
           reporter: java-junit
           fail-on-error: false
+          fail-on-empty: false
           list-suites: 'failed'
           list-tests: 'failed'
           max-annotations: 10
